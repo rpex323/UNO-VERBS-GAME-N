@@ -1,0 +1,116 @@
+body {
+    font-family: sans-serif;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    --text-color: white;
+    background-image: url('fondo 6.jpg');
+    background-size: cover;
+    background-attachment: fixed;
+    background-color: #333;
+    overflow: hidden;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: -1;
+}
+
+/* --- PANTALLA DE INICIO --- */
+#login-screen { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 80vh; }
+#login-screen h1 { font-size: 3em; color: gold; text-shadow: 2px 2px 4px #000; }
+#name-input { padding: 10px; font-size: 1.2em; border-radius: 5px; border: 2px solid gold; margin: 20px 0; text-align: center; }
+#join-button { padding: 12px 25px; font-size: 1.5em; font-weight: bold; border-radius: 8px; border: none; background-color: #3a9944; color: white; cursor: pointer; transition: background-color 0.2s; }
+#join-button:hover { background-color: #2e7d32; }
+
+.hidden { display: none !important; }
+
+/* --- NUEVOS ESTILOS: SALA DE ESPERA --- */
+#lobby {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 20px 40px;
+    border-radius: 15px;
+    border: 2px solid gold;
+    max-width: 400px;
+    margin: 50px auto;
+}
+
+#lobby-title {
+    margin-top: 0;
+    color: gold;
+    text-shadow: 1px 1px 2px #000;
+}
+
+#player-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 25px;
+    font-size: 1.3em;
+    text-align: left;
+}
+
+#player-list li {
+    padding: 5px 0;
+}
+
+#player-list li .host-tag {
+    background: gold;
+    color: black;
+    font-size: 0.7em;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 5px;
+    margin-left: 10px;
+}
+
+#start-game-button {
+    padding: 12px 25px;
+    font-size: 1.5em;
+    font-weight: bold;
+    border-radius: 8px;
+    border: none;
+    background-color: #0067a7;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#start-game-button:hover {
+    background-color: #004c7b;
+}
+
+/* --- TÍTULO PRINCIPAL DEL JUEGO --- */
+#main-title { font-size: 2.5em; color: gold; text-shadow: 2px 2px 4px #000; margin-top: 0; margin-bottom: 20px; }
+
+/* --- Info del jugador (esquina superior izquierda) --- */
+#game-info { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.5); padding: 10px; border-radius: 8px; text-align: left; }
+
+/* --- Botón UNO (esquina superior derecha) --- */
+#uno-button { position: absolute; top: 20px; right: 20px; padding: 15px 30px; font-size: 1.8em; font-weight: bold; border-radius: 50%; border: 3px solid white; background-color: #c72a18; color: white; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.5); transition: transform 0.2s, background-color 0.2s; }
+#uno-button:hover { transform: scale(1.1); background-color: #d32f2f; }
+
+/* --- POSICIÓN DE LAS PILAS --- */
+#game-board { margin: 0 auto; width: 300px; }
+
+/* --- Resto de estilos para cartas y mano del jugador (sin cambios) --- */
+.deck-area { display: flex; justify-content: space-around; align-items: center; }
+.card { width: 90px; height: 130px; border-radius: 8px; border: 3px solid var(--text-color); display: flex; flex-direction: column; justify-content: space-around; align-items: center; font-size: 14px; font-weight: bold; cursor: pointer; box-shadow: 0 6px 12px rgba(0,0,0,0.5); text-align: center; padding: 5px; transition: transform 0.2s, box-shadow 0.2s; line-height: 1.2; }
+#draw-pile.card.back { background: linear-gradient(135deg, #1f4068, #162447); border: 3px solid gold; color: gold; font-size: 1.5em; padding-top: 50px; text-transform: uppercase; box-shadow: 0 0 15px 5px rgba(255, 215, 0, 0.5); content: "UNO\A VERBOS"; white-space: pre; display: block; }
+.card.back:hover { transform: translateY(-5px); }
+.card .verb-type { font-size: 10px; text-transform: uppercase; }
+.card .verb-word { font-size: 16px; margin: 0; padding: 0; }
+#player-hand { display: flex; justify-content: center; gap: 10px; position: fixed; bottom: 20px; left: 0; right: 0; }
+.card.red { background-color: #c72a18; --text-color: white; }
+.card.blue { background-color: #0067a7; --text-color: white; }
+.card.green { background-color: #3a9944; --text-color: white; }
+.card.yellow { background-color: #f7d100; --text-color: black; }
+.card.wild { background: linear-gradient(to bottom right, #c72a18, #f7d100, #3a9944, #0067a7); --text-color: white; }
+.card.player-card:hover { transform: translateY(-15px) scale(1.1); box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
+#uno-status { color: #ffeb3b; font-size: 1.2em; font-weight: bold; }
+#uno-status:not(.visible) { display: none; }

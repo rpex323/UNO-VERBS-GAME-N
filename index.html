@@ -1,0 +1,49 @@
+Created By: Daniel Rey & Nicol Perez
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNO: Irregular Verbs</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-screen">
+        <h1>UNO: Irregular Verbs</h1>
+        <input type="text" id="name-input" placeholder="Type your name here" maxlength="15">
+        <button id="join-button">Play!</button>
+    </div>
+
+    <div id="game-container" class="hidden">
+        
+        <div id="lobby">
+            <h2 id="lobby-title">Waiting room</h2>
+            <ul id="player-list"></ul>
+            <button id="start-game-button" class="hidden">Start Game</button>
+        </div>
+
+        <h1 id="main-title" class="hidden">UNO: Irregular Verbs</h1>
+
+        <div id="game-info">
+            <p>Player: <strong id="player-name"></strong></p>
+            <p>Turn of: <strong id="turn-info">Nadie</strong></p>
+            <p>Active Color: <strong id="active-color-display">---</strong></p>
+            <p id="uno-status">A player has called UNO!</p>
+        </div>
+
+        <div id="game-board" class="hidden">
+            <div class="deck-area">
+                <div id="draw-pile" class="card back"></div>
+                <div id="discard-pile" class="card"></div>
+            </div>
+        </div>
+        
+        <div id="player-hand" class="hand-area"></div>
+        
+        <button id="uno-button">UNO</button>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
